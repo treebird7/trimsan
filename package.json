@@ -1,0 +1,16 @@
+{
+  "name": "trimsan",
+  "version": "0.1.0",
+  "description": "Run a noisy command, strip \\r-progress spam and duplicate lines, keep the signal.",
+  "bin": {
+    "trimsan": "bin/trimsan"
+  },
+  "files": [
+    "bin/trimsan"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/treebird7/trimsan.git"
+  }
+}

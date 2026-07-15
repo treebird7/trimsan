@@ -18,9 +18,18 @@ Exit code is preserved from the wrapped command.
 
 ## Install
 
+As a plain script:
+
 ```bash
 cp bin/trimsan ~/bin/trimsan   # or anywhere on your PATH
 chmod +x ~/bin/trimsan
+```
+
+As a CLI, via [Bun](https://bun.sh):
+
+```bash
+bun link          # from a clone of this repo, for local dev
+# or, once published: bun add -g trimsan
 ```
 
 ## Why not jfrog/boost
