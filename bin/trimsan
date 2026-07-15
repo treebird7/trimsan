@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# trimsan: run a command, strip \r-progress spam and repeated lines so
+# agents see the signal (errors, summary) without the scrollback noise.
+set -uo pipefail
+
+if [ $# -eq 0 ]; then
+  echo "usage: trimsan <command> [args...]" >&2
+  exit 1
+fi
+
+"$@" 2>&1 | awk '
+  {
+    # a line with \r is a progress bar redrawing itself in place ("Receiving
+    # objects: 5%...100%, done."); keep only the text after the last \r
+    n = split($0, parts, "\r")
+    line = parts[n]
+    if (line == prev) next   # drop consecutive duplicate lines
+    print line
+    prev = line
+  }
+'
+exit "${PIPESTATUS[0]}"
