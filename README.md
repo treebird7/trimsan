@@ -32,14 +32,10 @@ bun link          # from a clone of this repo, for local dev
 # or, once published: bun add -g trimsan
 ```
 
-## Why not jfrog/boost
+## Note
 
-[boost](https://github.com/jfrog/boost) does this too, with more polish
-(caching, OTel tracing, a curated tool list). But it's a closed-source
-binary gated behind a preview EULA, and only actively filters 7 specific
-tools — `git` and modern `npm` weren't among them when we benchmarked it,
-so it added process overhead with zero compression on both. trimsan is
-generic: it collapses `\r` spam from *any* command, no tool list required.
-
-If boost's curated filters (caching, structured tracing) matter more to you
-than being generic and auditable, use boost instead.
+Most modern CLIs (git, npm, docker, pip, wget's default mode, gradle,
+vercel...) check `isatty()` and suppress `\r`-progress output entirely when
+stdout is piped — which it always is for an agent's shell tool. trimsan only
+helps when a command is actually forced into progress-bar mode (e.g.
+`git clone --progress`, `wget --progress=bar:force`); it's a no-op otherwise.
